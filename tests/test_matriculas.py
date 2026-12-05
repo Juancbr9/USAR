@@ -2,13 +2,16 @@
 titular y suplente. Una matrícula se pasa a otro modelo (ATB M1/M2) y cambia su dibujo; la ITV sale en Vencimientos.
 La autobomba Renault viene vacía y en su ficha se ve con cada módulo; los modelos con módulo de antes pasan a ella.
 Uso: python3 tests/test_matriculas.py  (con la app servida en APP_URL)"""
-import os, pathlib
+import os, pathlib, datetime
 from playwright.sync_api import sync_playwright
 import sesion  # noqa: F401
 
 APP = os.environ.get('APP_URL', 'http://127.0.0.1:8080/index.html')
 OUT = pathlib.Path(os.environ.get('TEST_OUT', pathlib.Path(__file__).resolve().parent / 'output')); OUT.mkdir(parents=True, exist_ok=True)
 problems = []
+
+# La próxima ITV, siempre en el futuro (una fecha fija acaba pasando y el aviso ya no desaparece)
+PROX = (datetime.date.today() + datetime.timedelta(days=60)).isoformat()
 
 with sync_playwright() as p:
     br = p.chromium.launch()
@@ -36,11 +39,11 @@ with sync_playwright() as p:
     itv = '.area-panel:has-text("ITV: ¿la han pasado?") .item:has-text("ET-121338")'
     assert a.locator(itv).count() == 1
     a.click(itv); a.wait_for_selector('#modalForm [name=res]')
-    a.select_option('#modalForm [name=res]', 'desfavorable'); a.fill('#modalForm [name=next]', '2026-12-01'); a.click('#modalForm button:has-text("Guardar")'); a.wait_for_timeout(200)
+    a.select_option('#modalForm [name=res]', 'desfavorable'); a.fill('#modalForm [name=next]', PROX); a.click('#modalForm button:has-text("Guardar")'); a.wait_for_timeout(200)
     assert a.evaluate("get('vehicles', 'V-VPI').units[0].itvs") is None, 'desfavorable sin fallos: pide apuntarlos'
     a.fill('#modalForm [name=defects]', 'Luz de matrícula fundida'); a.click('#modalForm button:has-text("Guardar")'); a.wait_for_timeout(200)
     u = a.evaluate("get('vehicles', 'V-VPI').units[0]")
-    assert u['itv'] == '2026-12-01' and u['itvs'][0]['res'] == 'desfavorable' and u['itvs'][0]['defects'] == 'Luz de matrícula fundida', u
+    assert u['itv'] == PROX and u['itvs'][0]['res'] == 'desfavorable' and u['itvs'][0]['defects'] == 'Luz de matrícula fundida', u
     assert 'ITV' in a.inner_text('#modal') and 'Luz de matrícula fundida' in a.inner_text('#modal'), 'la ficha del vehículo muestra la última ITV'
     a.keyboard.press('Escape'); a.evaluate("render()"); a.wait_for_timeout(150); assert a.locator(itv).count() == 0, 'el aviso desaparece'
     # Editar la matrícula no borra su historial de ITV

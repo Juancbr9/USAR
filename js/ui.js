@@ -98,7 +98,7 @@ function menuTree(count) {
       ${id === 'avisos' && count ? `<span class="count">${count}</span>` : ''}
       ${st && st[1] !== 'neutral' && st[1] !== 'ok' ? `<span class="dr-dot ${st[1]}" title="${esc(st[0])}"></span>` : ''}</button>`; };
   const head = (g, icon, title) => { const open = menuOpen(g), on = tabGroups(curTab).includes(g);
-    return `<button class="dr-group-head ${on ? 'has-on' : ''}" data-area="${g}" aria-expanded="${open}" onclick="toggleMenuGroup('${g}')">${ic(icon, 'i-lg')}<span class="grow"><b>${title}</b></span>${ic('chev', 'i-sm chev')}</button>`; };
+    return `<button class="dr-group-head ${on ? 'has-on' : ''}" data-area="${g}" aria-expanded="${open}" onclick="toggleMenuGroup('${g}')">${g === 'usar' ? '<img class="dr-logo" src="img/usar.webp" width="28" height="28" alt="">' : ic(icon, 'i-lg')}<span class="grow"><b>${title}</b></span>${ic('chev', 'i-sm chev')}</button>`; };
   return MENU.map(k => {
     if (k[0] === '#') return `<p class="dr-label">${esc(k.slice(1))}</p>`;
     const parte = MENU_PARTES[k];
@@ -290,7 +290,7 @@ function espTiles() {
   const revAp = k => { const f = revFalta('ap:' + k), u = apRevistas(k)[0]; return f != null && f <= 0 ? ['toca', 'warn txt'] : u ? [corta(u.ts), ''] : ['—', 'nada']; };
   return `<div class="esp-tiles" role="group" aria-label="Estado de cada especialidad">
     <div class="esp-head" aria-hidden="true"><span></span><span class="esp-h-n">Especialidad</span><span>Gente</span><span>Material</span><span>Revista</span><span>Faltan</span></div>
-    ${fila("go('contenedor')", '<img class="esp-art" src="img/logo.webp" alt="">', 'USAR', 'Rescate urbano', usarOps(), list('gear').map(g => ({ status: g.status })), prefs.draft ? ['abierta', 'warn txt'] : uU && tU(uU) ? [corta(tU(uU)), ''] : ['—', 'nada'], needsAbiertas('usar').length)}
+    ${fila("go('contenedor')", '<img class="esp-art" src="img/usar.webp" alt="">', 'USAR', 'Rescate urbano', usarOps(), list('gear').map(g => ({ status: g.status })), prefs.draft ? ['abierta', 'warn txt'] : uU && tU(uU) ? [corta(tU(uU)), ''] : ['—', 'nada'], needsAbiertas('usar').length)}
     ${Object.entries(APARTADOS).map(([k, ap]) => fila(`go('${k}')`, ESP_ART.includes(k) ? `<img class="esp-art" src="img/esp/${k}.webp" alt="">` : `<span class="esp-art">${ic(ap.icon)}</span>`, ap.name, ap.largo, ap.comun ? null : apMiembros(k), apVivo(k), revAp(k), needsAbiertas(k).length)).join('')}
   </div>`;
 }

@@ -18,6 +18,10 @@
   barra lateral), hoja clara con esquinas redondeadas, naranja de rescate como único acento (la variable se sigue llamando
   `--yellow`), tipografía IBM Plex (Sans, Sans Condensed y Mono para cifras), títulos sin mayúsculas ni cursiva y sin sombras
   en reposo. Las capturas del manual se regeneran con `python3 tests/capturas_manual.py`.
+- Logos: el de la app es el parche de la SIER 242 (`img/logo.webp`: arranque, entrada y menú; y los iconos `icon-*.png`,
+  `icon.svg` y los de `android/…/mipmap-*`). El de USAR (`img/usar.webp`) es solo para lo de USAR: su fila de Inicio y su grupo
+  del menú. La ilustración `img/portada.webp` va oscurecida al fondo de la pantalla de entrada. Los logos de Agua y Cuerdas
+  los dará el usuario: irán en `img/esp/<apartado>.webp` y en `ESP_ART`.
 - Apartados de especialidades y equipos: se definen en `APARTADOS` (`js/config.js`) y todos usan la misma pantalla
   (`js/views/apartados.js`: equipo, material, revista y notas). Para añadir uno nuevo basta una entrada más en `APARTADOS`
   (sale solo en el menú, en Inicio, en Logística y en los vencimientos). Su icono propio va en `img/esp/<apartado>.webp`
