@@ -75,7 +75,7 @@ function renderMantenimiento() {
   document.body.classList.add('login-on');
   $('view').innerHTML = `
     <div class="login">
-      <div class="login-brand"><img class="login-logo" src="img/logo.webp" width="240" height="240" alt="UIEM Canarias · USAR Sección 242"></div>
+      <div class="login-brand"><img class="login-logo" src="img/logo.webp" width="240" height="240" alt="SIER 242 · UIEM Canarias"></div>
       <div class="panel login-card mant-card" role="status">
         <img class="mant-img" src="img/mantenimiento.webp" width="600" height="420" alt="RODRI trabajando en el ordenador">
         <h2>${ic('wrench')} En mantenimiento</h2>
@@ -124,7 +124,7 @@ function renderLogin() {
   if (!o && !mail) loginProbe();
   $('view').innerHTML = `
     <div class="login">
-      <div class="login-brand"><img class="login-logo" src="img/logo.webp" width="240" height="240" alt="UIEM Canarias · USAR Sección 242"></div>
+      <div class="login-brand"><img class="login-logo" src="img/logo.webp" width="240" height="240" alt="SIER 242 · UIEM Canarias"></div>
       ${o ? `
       <form class="panel login-card" onsubmit="event.preventDefault(); doLogin(this)">
         <h2>Hola, ${esc(o.name)}</h2>

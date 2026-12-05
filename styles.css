@@ -2664,3 +2664,14 @@ input, textarea { caret-color: var(--yellow); }
 .asr-chips .chip { min-width: 44px; justify-content: center; }
 .asr-form + .asr-sub, .asr-tool .asr-chips + .asr-sub, .asr-marc .asr-chips + .asr-sub { margin-top: 14px; }
 .asr-dos ul + .muted { margin-top: 8px; }
+
+/* ==================== LOGO SIER 242 ==================== */
+/* El parche de la SIER 242 es el logo de la app (arranque, entrada, menú e iconos). El de USAR queda para lo de USAR:
+   su fila en Inicio y su grupo en el menú. */
+.dr-logo { width: 28px; height: 28px; border-radius: 50%; flex: none; object-fit: cover; }
+.dr-brand img, .login-logo, .boot img { box-shadow: none; }
+.login-logo { width: min(250px, 64vw); filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .55)); }
+/* Pantalla de entrada: la ilustración de la sección al fondo, oscurecida para que se lean el logo y la tarjeta */
+body.login-on { background: #0d0f11 url('img/portada.webp') center top / cover no-repeat fixed; }
+body.login-on::after { content: ''; position: fixed; inset: 0; background: rgba(13, 15, 17, .78); z-index: 0; pointer-events: none; }
+body.login-on #view, body.login-on .login { position: relative; z-index: 1; }
